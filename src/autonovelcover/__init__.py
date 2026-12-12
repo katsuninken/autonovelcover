@@ -5,19 +5,26 @@ from aqt.utils import showInfo, qconnect
 # import all of the Qt GUI library
 from aqt.qt import *
 
-# We're going to add a menu item below. First we want to create a function to
-# be called when the menu item is activated.
+# fetch / update the picture field for cards currently lacking a picture
+def updateNovelCovers() -> None:
+    # get all cards that have an empty picture field
+    card_ids = mw.col.find_cards("Picture:")
 
-def testFunction() -> None:
-    # get the number of cards in the current collection, which is stored in
-    # the main window
-    cardCount = mw.col.card_count()
-    # show a message box
-    showInfo("Card count: %d" % cardCount)
+    # DEBUGGING: show count
+    showInfo(f"Cards without a picture: {len(card_ids)}")
 
-# create a new menu item, "test"
-action = QAction("test", mw)
+    # for each card
+    for cid in card_ids:
+        card = mw.col.get_card(cid)
+        note = card.note()
+
+    # filter out cards without miscinfo field
+
+    # for each card without a picture, with miscinfo - check collection for matching miscinfo and where a picture already exists
+
+# create a new menu item
+action = QAction("Update novel covers", mw)
 # set it to call testFunction when it's clicked
-qconnect(action.triggered, testFunction)
+qconnect(action.triggered, updateNovelCovers)
 # and add it to the tools menu
 mw.form.menuTools.addAction(action)
