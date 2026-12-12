@@ -51,7 +51,7 @@ def updateNovelCovers() -> None:
     showInfo(f"Updated {updatedCount} notes with pictures")
 
 # create a new menu item
-action = QAction("Update novel covers", mw)
+action = QAction("Update Novel Covers", mw)
 # set it to call testFunction when it's clicked
 qconnect(action.triggered, updateNovelCovers)
 # and add it to the tools menu
