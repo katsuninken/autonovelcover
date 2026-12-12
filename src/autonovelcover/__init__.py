@@ -10,30 +10,38 @@ def buildDictionary() -> dict[str, str]:
     # init empty dict
     picturesByMiscInfo : dict[str, str] = {}
 
-    noteIds = mw.col.find_notes("Picture:_* miscinfo:_*")
+    noteIds = mw.col.find_notes("Picture:_* MiscInfo:_*")
 
     # for all notes in collection with a picture and miscinfo
+    # TODO: chooses last valid entry for a given miscinfo - assert that all the pictures are the same
     for noteId in noteIds:
         note = mw.col.get_note(noteId)
-        miscInfo = note["miscinfo"]
-        picture = note["picture"]
+        miscInfo = note["MiscInfo"]
+        picture = note["Picture"]
 
         picturesByMiscInfo[miscInfo] = picture
 
     return picturesByMiscInfo
 
-# fetch / update the picture field for cards currently lacking a picture
+# fetch / update the picture field for notes currently lacking a picture
 def updateNovelCovers() -> None:
-    # cards with an empty "Picture" field AND a non-empty "miscinfo" field
-    cardIds = mw.col.find_cards("Picture: miscinfo:_*")
+    # build the dictionary
+    picturesByMiscInfo = buildDictionary()
 
-    # DEBUGGING: show count of cards in collection missing a picture
-    showInfo(f"Cards without a picture that have miscinfo: {len(cardIds)}")
+    # notes with an empty "Picture" field AND a non-empty "miscinfo" field
+    noteIds = mw.col.find_notes("Picture: MiscInfo:_*")
 
-    # for each card without a picture and with miscinfo
-    for cardId in cardIds:
-        card = mw.col.get_card(cid)
-        note = card.note()
+    # for each notes without a picture and with miscinfo
+    for noteId in noteIds:
+        note = mw.col.get_note(noteId)
+        miscInfo = note["MiscInfo"]
+
+        # if the miscinfo matches an entry in the dictionary
+        if miscInfo in picturesByMiscInfo:
+            picture = picturesByMiscInfo[miscInfo]
+            # update (replace) the note's picture field
+            note["Picture"] = picture
+            mw.col.update_note(note)
 
 # create a new menu item
 action = QAction("Update novel covers", mw)
