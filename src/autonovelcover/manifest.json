@@ -1,0 +1,9 @@
+{
+    "package": "autonovelcover",
+    "name": "Auto Novel Cover",
+    "mod": 0,
+    "min_point_version": 0,
+    "human_version": "0.1.0",
+    "conflicts": [],
+    "update_enabled": true
+}

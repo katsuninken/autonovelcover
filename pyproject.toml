@@ -1,16 +1,16 @@
 [project]
 name = "autonovelcover"
 version = "0.1.0"
-description = "Add your description here"
+description = "Anki add-on."
 readme = "README.md"
 authors = [
-    { name = "Ella Kesseling", email = "s4150613@student.rmit.edu.au" }
+    { name = "katsuninken", email = "ellaruby97@gmail.com" }
 ]
 requires-python = ">=3.13"
 dependencies = []
 
-[project.scripts]
-autonovelcover = "autonovelcover:main"
+[dependency-groups]
+dev = ["aqt"]
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
